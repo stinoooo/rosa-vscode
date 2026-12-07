@@ -1,0 +1,162 @@
+{
+  "name": "Blade",
+  "scopeName": "text.html.php.blade",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.php.blade - (comment.block.blade | meta.template.expression.blade | meta.embedded.block.blade | meta.raw.blade)": {
+      "patterns": [
+        {
+          "begin": "\\{\\{--",
+          "end": "--\\}\\}",
+          "name": "comment.block.blade",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.blade"
+            }
+          }
+        },
+        {
+          "match": "@(?:\\{\\{.*?\\}\\}|\\{!!.*?!!\\}|@\\w*)",
+          "name": "meta.escaped.blade"
+        },
+        {
+          "begin": "\\{!!",
+          "end": "!!\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.blade"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.blade"
+            }
+          },
+          "name": "meta.template.expression.blade",
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        },
+        {
+          "begin": "\\{\\{",
+          "end": "\\}\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.blade"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.blade"
+            }
+          },
+          "name": "meta.template.expression.blade",
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@.])(@)(verbatim)\\b",
+          "end": "(@)(endverbatim)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.blade"
+            },
+            "2": {
+              "name": "keyword.control.blade"
+            }
+          },
+          "contentName": "meta.raw.blade",
+          "patterns": [
+            {
+              "include": "text.html.basic"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@.])(@)(php)\\b(?!\\s*\\()",
+          "end": "(@)(endphp)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.blade"
+            },
+            "2": {
+              "name": "keyword.control.blade"
+            }
+          },
+          "contentName": "meta.embedded.block.blade source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@.])(@)([A-Za-z_]\\w*)\\s*(\\()",
+          "end": "\\)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.keyword.blade"
+            },
+            "2": {
+              "name": "keyword.control.blade"
+            },
+            "3": {
+              "name": "punctuation.section.embedded.begin.blade"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.blade"
+            }
+          },
+          "name": "meta.embedded.block.blade",
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "#parens"
+            },
+            {
+              "include": "source.php"
+            }
+          ]
+        },
+        {
+          "match": "(?<![\\w@.])(@)([A-Za-z_]\\w*)(?![\\w.-]*\\s*=)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.blade"
+            },
+            "2": {
+              "name": "keyword.control.blade"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "repository": {
+    "parens": {
+      "begin": "\\(",
+      "end": "\\)",
+      "patterns": [
+        {
+          "include": "#parens"
+        },
+        {
+          "include": "source.php"
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.7.0
+
+- Colors for web frameworks: Astro, Svelte, Vue and MDX. The code inside
+  them uses the TypeScript, JavaScript, CSS, SCSS, Less, JSON, YAML and
+  Markdown colors VS Code already has, so a `<script lang="ts">`, a
+  `<style lang="scss">` or Astro frontmatter reads like a file of its own.
+  Components, directives such as `client:load`, `bind:value` and
+  `@click.prevent`, Svelte blocks such as `{#if}` and `{#each}`, and every
+  `{expression}` and `{{ interpolation }}` get Rosa colors.
+- Colors for template languages: Liquid, Nunjucks, Jinja, Twig, EJS and
+  Laravel Blade. Their tags, filters and comments read anywhere in the page,
+  also inside HTML attributes, scripts and styles. Liquid's `{% schema %}`,
+  `{% javascript %}` and `{% stylesheet %}` get JSON, JavaScript and CSS
+  colors, and Blade's `@php` blocks and directives get PHP colors.
+- Comments, brackets, auto-closing and indentation work in all ten, such as
+  `{% %}` closing itself and Svelte blocks indenting.
+- 9 new file icons: MDX, Liquid, Nunjucks, Jinja, Twig, EJS, Blade,
+  Handlebars and Pug, which used to share the HTML icon.
+- `astro.config`, `svelte.config`, `vue.config` and `nuxt.config` files show
+  their framework's icon, and more framework config files are recognized.
+
 ## 1.6.0
 
 - Colors for Godot: GDScript, shaders, and scene and resource files.

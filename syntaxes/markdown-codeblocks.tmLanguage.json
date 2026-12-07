@@ -85,6 +85,39 @@
     },
     {
       "include": "#fence-just"
+    },
+    {
+      "include": "#fence-astro"
+    },
+    {
+      "include": "#fence-svelte"
+    },
+    {
+      "include": "#fence-vue"
+    },
+    {
+      "include": "#fence-mdx"
+    },
+    {
+      "include": "#fence-liquid"
+    },
+    {
+      "include": "#fence-nunjucks"
+    },
+    {
+      "include": "#fence-jinja-html"
+    },
+    {
+      "include": "#fence-jinja"
+    },
+    {
+      "include": "#fence-twig"
+    },
+    {
+      "include": "#fence-ejs"
+    },
+    {
+      "include": "#fence-blade"
     }
   ],
   "repository": {
@@ -1007,6 +1040,369 @@
           "patterns": [
             {
               "include": "source.just"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-astro": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(astro)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.astro",
+          "patterns": [
+            {
+              "include": "source.astro"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-svelte": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(svelte)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.svelte",
+          "patterns": [
+            {
+              "include": "source.svelte"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-vue": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(vue)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.vue",
+          "patterns": [
+            {
+              "include": "source.vue"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-mdx": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(mdx)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.mdx",
+          "patterns": [
+            {
+              "include": "source.mdx"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-liquid": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(liquid)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.liquid",
+          "patterns": [
+            {
+              "include": "text.html.liquid"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-nunjucks": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(nunjucks|njk|njs)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.nunjucks",
+          "patterns": [
+            {
+              "include": "text.html.nunjucks"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-jinja-html": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(jinja-html)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.jinja-html",
+          "patterns": [
+            {
+              "include": "text.html.jinja"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-jinja": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(jinja|jinja2|j2)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.jinja",
+          "patterns": [
+            {
+              "include": "source.jinja"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-twig": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(twig)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.twig",
+          "patterns": [
+            {
+              "include": "text.html.twig"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-ejs": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(ejs)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.ejs",
+          "patterns": [
+            {
+              "include": "text.html.ejs"
+            }
+          ]
+        }
+      ]
+    },
+    "fence-blade": {
+      "begin": "(^|\\G)(\\s*)(\\`{3,}|~{3,})\\s*(?i:(blade)((\\s+|:|,|\\{|\\?)[^\\`]*)?$)",
+      "name": "markup.fenced_code.block.markdown",
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "beginCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        },
+        "4": {
+          "name": "fenced_code.block.language.markdown"
+        },
+        "5": {
+          "name": "fenced_code.block.language.attributes.markdown"
+        }
+      },
+      "endCaptures": {
+        "3": {
+          "name": "punctuation.definition.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*([\\`~]{3,})\\s*$)",
+          "contentName": "meta.embedded.block.blade",
+          "patterns": [
+            {
+              "include": "text.html.php.blade"
             }
           ]
         }

@@ -1,0 +1,357 @@
+{
+  "name": "Liquid",
+  "scopeName": "text.html.liquid",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.liquid - (comment.block.liquid | comment.line.number-sign.liquid | meta.template.expression.liquid | meta.raw.liquid | meta.embedded.block.liquid)": {
+      "patterns": [
+        {
+          "include": "#block-schema"
+        },
+        {
+          "include": "#block-javascript"
+        },
+        {
+          "include": "#block-stylesheet"
+        },
+        {
+          "include": "#block-style"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#inline-comment"
+        },
+        {
+          "include": "#liquid-tag"
+        },
+        {
+          "include": "#raw"
+        },
+        {
+          "include": "#output"
+        },
+        {
+          "include": "#tag"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.liquid",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.liquid"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.liquid",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.liquid"
+            }
+          ]
+        },
+        {
+          "match": "\\b\\d+(?:\\.\\d+)?\\b",
+          "name": "constant.numeric.liquid"
+        },
+        {
+          "match": "\\b(?:true|false|nil|null|empty|blank)\\b",
+          "name": "constant.language.liquid"
+        },
+        {
+          "match": "\\b(is)\\s+(?:(not)\\s+)?([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.liquid"
+            },
+            "2": {
+              "name": "keyword.operator.word.liquid"
+            },
+            "3": {
+              "name": "support.function.test.liquid"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:and|or|contains)\\b",
+          "name": "keyword.operator.word.liquid"
+        },
+        {
+          "match": "\\b(?:forloop|tablerowloop)\\b",
+          "name": "variable.language.liquid"
+        },
+        {
+          "match": "(\\|)\\s*([A-Za-z_][\\w]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.filter.liquid"
+            },
+            "2": {
+              "name": "support.function.filter.liquid"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][\\w-]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.liquid"
+            },
+            "2": {
+              "name": "variable.other.property.liquid"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z_][\\w]*)(?=\\s*\\()",
+          "name": "entity.name.function.liquid"
+        },
+        {
+          "match": "([A-Za-z_][\\w-]*)\\s*(:)(?!:)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.liquid"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.liquid"
+            }
+          }
+        },
+        {
+          "match": "[A-Za-z_][\\w-]*",
+          "name": "variable.other.readwrite.liquid"
+        },
+        {
+          "match": "==|!=|<=|>=|\\?\\?|\\?:|\\.\\.|\\*\\*|//|[<>+\\-*/%~?:=]",
+          "name": "keyword.operator.liquid"
+        },
+        {
+          "match": "[,()\\[\\]{}]",
+          "name": "punctuation.liquid"
+        }
+      ]
+    },
+    "output": {
+      "begin": "\\{\\{[-~+]?",
+      "end": "[-~+]?\\}\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "name": "meta.template.expression.liquid",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "tag": {
+      "begin": "(\\{%[-~+]?)\\s*([A-Za-z_]\\w*)?",
+      "end": "[-~+]?%\\}",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        },
+        "2": {
+          "name": "keyword.control.liquid"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "name": "meta.template.expression.liquid",
+      "patterns": [
+        {
+          "match": "\\b(?:in|with|as|for|reversed|else|elsif|when|by)\\b",
+          "name": "keyword.control.liquid"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "raw": {
+      "begin": "(\\{%[-~+]?)\\s*(raw)\\s*([-~+]?%\\})",
+      "end": "(\\{%[-~+]?)\\s*(endraw)\\s*([-~+]?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        },
+        "2": {
+          "name": "keyword.control.liquid"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "contentName": "meta.raw.liquid",
+      "patterns": [
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    "comment": {
+      "begin": "(\\{%-?)\\s*(comment)\\s*(-?%\\})",
+      "end": "(\\{%-?)\\s*(endcomment)\\s*(-?%\\})",
+      "name": "comment.block.liquid"
+    },
+    "inline-comment": {
+      "begin": "\\{%-?\\s*#",
+      "end": "-?%\\}",
+      "name": "comment.line.number-sign.liquid"
+    },
+    "liquid-tag": {
+      "begin": "(\\{%-?)\\s*(liquid)\\b",
+      "end": "-?%\\}",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        },
+        "2": {
+          "name": "keyword.control.liquid"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "name": "meta.template.expression.liquid",
+      "patterns": [
+        {
+          "match": "^\\s*(#.*)$",
+          "captures": {
+            "1": {
+              "name": "comment.line.number-sign.liquid"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([a-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.liquid"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:in|with|as|for|reversed|else|elsif|when|by)\\b",
+          "name": "keyword.control.liquid"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "block-schema": {
+      "begin": "(\\{%-?)\\s*(schema)\\s*(-?%\\})",
+      "end": "(\\{%-?)\\s*(endschema)\\s*(-?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        },
+        "2": {
+          "name": "keyword.control.liquid"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "contentName": "meta.embedded.block.liquid source.json",
+      "patterns": [
+        {
+          "include": "source.json"
+        }
+      ]
+    },
+    "block-javascript": {
+      "begin": "(\\{%-?)\\s*(javascript)\\s*(-?%\\})",
+      "end": "(\\{%-?)\\s*(endjavascript)\\s*(-?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        },
+        "2": {
+          "name": "keyword.control.liquid"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "contentName": "meta.embedded.block.liquid source.js",
+      "patterns": [
+        {
+          "include": "source.js"
+        }
+      ]
+    },
+    "block-stylesheet": {
+      "begin": "(\\{%-?)\\s*(stylesheet)\\s*(-?%\\})",
+      "end": "(\\{%-?)\\s*(endstylesheet)\\s*(-?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        },
+        "2": {
+          "name": "keyword.control.liquid"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "contentName": "meta.embedded.block.liquid source.css",
+      "patterns": [
+        {
+          "include": "source.css"
+        }
+      ]
+    },
+    "block-style": {
+      "begin": "(\\{%-?)\\s*(style)\\s*(-?%\\})",
+      "end": "(\\{%-?)\\s*(endstyle)\\s*(-?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.liquid"
+        },
+        "2": {
+          "name": "keyword.control.liquid"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.liquid"
+        }
+      },
+      "contentName": "meta.embedded.block.liquid source.css",
+      "patterns": [
+        {
+          "include": "source.css"
+        }
+      ]
+    }
+  }
+}

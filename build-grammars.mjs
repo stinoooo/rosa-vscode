@@ -2,15 +2,17 @@
 // their language settings (comments, brackets, indentation), the Markdown
 // code fence support, and the languages and grammars in package.json.
 //
-// The Godot grammars in syntaxes/ are written by hand. Every other grammar
-// here comes from one table per language below, so all of them name their
-// tokens the same way and Rosa colors them alike.
+// The Godot grammars in syntaxes/ are written by hand, and the ones for web
+// frameworks and template languages come from build-frameworks.mjs. Every
+// other grammar here comes from one table per language below, so all of them
+// name their tokens the same way and Rosa colors them alike.
 //
 // Run: node build-grammars.mjs
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FRAMEWORKS } from './build-frameworks.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const R = String.raw;
@@ -731,13 +733,17 @@ const GODOT = [
 
 mkdirSync(join(here, 'syntaxes'), { recursive: true });
 mkdirSync(join(here, 'languages'), { recursive: true });
-const all = [...GODOT, ...LANGUAGES];
+const all = [...GODOT, ...LANGUAGES, ...FRAMEWORKS];
 for (const lang of LANGUAGES) {
   writeFileSync(join(here, 'syntaxes', `${lang.id}.tmLanguage.json`), `${JSON.stringify(grammar(lang), null, 2)}\n`);
 }
+for (const lang of FRAMEWORKS) {
+  writeFileSync(join(here, 'syntaxes', `${lang.id}.tmLanguage.json`), `${JSON.stringify(lang.grammar, null, 2)}\n`);
+}
 for (const lang of all) {
   const spec = lang.hcl ? { ...HCL, ...lang } : lang;
-  writeFileSync(join(here, 'languages', `${lang.id}.json`), `${JSON.stringify(configuration(spec), null, 2)}\n`);
+  const settings = lang.configuration || configuration(spec);
+  writeFileSync(join(here, 'languages', `${lang.id}.json`), `${JSON.stringify(settings, null, 2)}\n`);
 }
 
 // Code fences in Markdown: ```kotlin and friends get the language's colors.
@@ -779,8 +785,14 @@ manifest.contributes.languages = all.map((lang) => ({
   configuration: `./languages/${lang.id}.json`,
 }));
 manifest.contributes.grammars = [
-  ...all.map((lang) => ({ language: lang.id, scopeName: lang.scope || `source.${lang.id}`, path: `./syntaxes/${lang.id}.tmLanguage.json` })),
+  ...all.map((lang) => ({
+    language: lang.id,
+    scopeName: lang.scope || `source.${lang.id}`,
+    path: `./syntaxes/${lang.id}.tmLanguage.json`,
+    ...(lang.embedded && Object.keys(lang.embedded).length ? { embeddedLanguages: lang.embedded } : {}),
+    ...(lang.tokenTypes ? { tokenTypes: lang.tokenTypes } : {}),
+  })),
   { scopeName: 'markdown.rosa.codeblock', path: './syntaxes/markdown-codeblocks.tmLanguage.json', injectTo: ['text.html.markdown'], embeddedLanguages: embedded },
 ];
 writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Grammars: ${LANGUAGES.length} generated, ${GODOT.length} for Godot, ${all.length} languages in package.json`);
+console.log(`Grammars: ${LANGUAGES.length} generated, ${GODOT.length} for Godot, ${FRAMEWORKS.length} for frameworks and templates, ${all.length} languages in package.json`);
