@@ -62,6 +62,8 @@ const GLYPHS = {
   X: 'M0 0L4 6M4 0L0 6',
   Y: 'M0 0L2 3L4 0M2 3L2 6',
   Z: 'M0 0L4 0L0 6L4 6',
+  J: 'M3.4 0L3.4 4.3C3.4 5.3 2.7 6 1.7 6C1 6 0.4 5.6 0 5',
+  '2': 'M0.2 1.2C0.6 0.4 1.3 0 2.1 0C3.1 0 3.8 0.7 3.8 1.6C3.8 3.4 0.2 4 0.2 6L4 6',
   '#': 'M1.5 0.4L1 5.6M3.3 0.4L2.8 5.6M0 2L4 2M0 4L4 4',
   '+': 'M2 1.2L2 4.8M0.2 3L3.8 3',
 };
@@ -240,6 +242,19 @@ const FILES = {
   assembly: lettered(C.bark, 'ASM'),
   svelte: lettered(C.ember, 'SV'),
   astro: lettered(C.plum, 'AS'),
+  mdx: lettered(C.gold, 'MDX'),
+  // Template languages.
+  liquid: svg(
+    fill(C.sky, 'M8 1.5C6.4 3.6 3.25 7.2 3.25 9.9a4.75 4.75 0 0 0 9.5 0C12.75 7.2 9.6 3.6 8 1.5Z') +
+      line(C.cream, 'M5.9 10.1c.1 1.1.9 1.95 2 2.1', 1.2),
+  ),
+  nunjucks: lettered(C.leaf, 'NJ'),
+  jinja: lettered(C.danger, 'J2'),
+  twig: lettered(C.leaf, 'TW'),
+  ejs: lettered(C.gold, 'EJS'),
+  blade: lettered(C.danger, 'BL'),
+  handlebars: lettered(C.ember, 'HBS'),
+  pug: lettered(C.bark, 'PUG'),
   terraform: lettered(C.plum, 'TF'),
   proto: lettered(C.leaf, 'PB'),
   latex: lettered(C.leaf, 'TEX'),
@@ -357,9 +372,18 @@ const extensionGroups = {
   react: ['tsx', 'jsx'],
   javascript: ['js', 'mjs', 'cjs', 'es6', 'coffee', 'litcoffee'],
   json: ['json', 'jsonc', 'json5', 'jsonl', 'ndjson', 'webmanifest', 'har', 'geojson', 'topojson'],
-  markdown: ['md', 'mdx', 'markdown', 'mdown', 'mkd', 'rst', 'adoc', 'asciidoc', 'org'],
+  markdown: ['md', 'markdown', 'mdown', 'mkd', 'rst', 'adoc', 'asciidoc', 'org'],
+  mdx: ['mdx', 'svx'],
   css: ['css', 'scss', 'sass', 'less', 'styl', 'stylus', 'pcss', 'postcss'],
-  html: ['html', 'htm', 'xhtml', 'hbs', 'handlebars', 'mustache', 'ejs', 'pug', 'jade', 'njk', 'liquid', 'twig', 'cshtml', 'razor', 'jinja', 'jinja2', 'j2', 'heex', 'eex', 'leex'],
+  html: ['html', 'htm', 'xhtml', 'cshtml', 'razor', 'heex', 'eex', 'leex'],
+  liquid: ['liquid'],
+  nunjucks: ['njk', 'nunjucks', 'njs'],
+  jinja: ['jinja', 'jinja2', 'j2', 'html.j2', 'htm.j2', 'html.jinja', 'html.jinja2', 'jinja.html', 'j2.html'],
+  twig: ['twig', 'html.twig'],
+  ejs: ['ejs'],
+  blade: ['blade.php'],
+  handlebars: ['hbs', 'handlebars', 'mustache'],
+  pug: ['pug', 'jade'],
   prisma: ['prisma'],
   database: ['sql', 'psql', 'pgsql', 'mysql', 'db', 'sqlite', 'sqlite3', 'db3', 'mdb', 'accdb', 'dump', 'surql', 'cql'],
   yaml: ['yaml', 'yml', 'toml'],
@@ -420,7 +444,7 @@ const extensionGroups = {
   rust: ['rs', 'ron'],
   swift: ['swift', 'swiftinterface'],
   objc: ['m'],
-  php: ['php', 'phtml', 'php3', 'php4', 'php5', 'phps', 'phpt', 'blade.php'],
+  php: ['php', 'phtml', 'php3', 'php4', 'php5', 'phps', 'phpt'],
   ruby: ['rb', 'rbw', 'rake', 'gemspec', 'ru', 'erb', 'rbs', 'podspec', 'thor', 'jbuilder'],
   lua: ['lua', 'luau', 'rockspec', 'p8'],
   dart: ['dart'],
@@ -496,11 +520,18 @@ const fileNames = {
   'extensions.json': 'config', 'keybindings.json': 'config', '.gdignore': 'config', 'editor_settings-4.tres': 'config',
   // Framework and bundler configuration, which also reads as config.
   ...Object.fromEntries(
-    ['next', 'vite', 'vitest', 'vitest.workspace', 'vitest.integration', 'webpack', 'rollup', 'rolldown', 'esbuild', 'tsup', 'tsdown', 'astro', 'svelte', 'nuxt', 'remix',
+    ['next', 'vite', 'vitest', 'vitest.workspace', 'vitest.integration', 'webpack', 'rollup', 'rolldown', 'esbuild', 'tsup', 'tsdown', 'remix',
       'tailwind', 'postcss', 'playwright', 'jest', 'cypress', 'karma', 'nodemon', 'drizzle', 'knexfile', 'gatsby', 'quasar', 'electron.vite', 'electron-builder',
-      'metro', 'react-router', 'unocss', 'uno', 'panda', 'vue', 'angular', 'storybook', 'docusaurus', 'sanity', 'payload', 'wxt', 'capacitor', 'ionic', 'tauri']
+      'metro', 'react-router', 'unocss', 'uno', 'panda', 'angular', 'storybook', 'docusaurus', 'sanity', 'payload', 'wxt', 'capacitor', 'ionic', 'tauri',
+      'eleventy', 'solid', 'qwik', 'marko', 'shopify.theme', 'vike', 'waku', 'analog']
       .flatMap((n) => ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts', 'json'].map((x) => [`${n}.config.${x}`, 'config'])),
   ),
+  // The config files of the frameworks Rosa has an icon for take that icon.
+  ...Object.fromEntries(
+    [['astro', 'astro'], ['svelte', 'svelte'], ['vue', 'vue'], ['nuxt', 'vue'], ['vitepress', 'vue'], ['mdx', 'mdx']]
+      .flatMap(([n, id]) => ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts', 'json'].map((x) => [`${n}.config.${x}`, id])),
+  ),
+  '.eleventy.js': 'config', 'shopify.theme.toml': 'config', '.theme-check.yml': 'config', 'astro.d.ts': 'astro', 'artisan': 'php',
   // Build files.
   'makefile': 'build', 'gnumakefile': 'build', 'cmakelists.txt': 'build', 'cmakepresets.json': 'build', 'meson.build': 'build',
   'meson_options.txt': 'build', 'build.gradle': 'build', 'build.gradle.kts': 'build', 'settings.gradle': 'build', 'settings.gradle.kts': 'build',
@@ -637,10 +668,10 @@ const theme = {
   languageIds: {
     typescript: 'typescript', typescriptreact: 'react', javascript: 'javascript', javascriptreact: 'react', coffeescript: 'javascript',
     json: 'json', jsonc: 'json', jsonl: 'json', json5: 'json', snippets: 'json',
-    markdown: 'markdown', mdx: 'markdown', restructuredtext: 'markdown', asciidoc: 'markdown',
+    markdown: 'markdown', mdx: 'mdx', restructuredtext: 'markdown', asciidoc: 'markdown',
     css: 'css', scss: 'css', sass: 'css', less: 'css', stylus: 'css', postcss: 'css', tailwindcss: 'css',
-    html: 'html', handlebars: 'html', pug: 'html', jade: 'html', razor: 'html', aspnetcorerazor: 'html', jinja: 'html',
-    'jinja-html': 'html', twig: 'html', liquid: 'html', ejs: 'html', nunjucks: 'html',
+    html: 'html', handlebars: 'handlebars', pug: 'pug', jade: 'pug', razor: 'html', aspnetcorerazor: 'html', jinja: 'jinja',
+    'jinja-html': 'jinja', twig: 'twig', liquid: 'liquid', ejs: 'ejs', nunjucks: 'nunjucks',
     yaml: 'yaml', toml: 'yaml', 'github-actions-workflow': 'yaml', dockercompose: 'docker', dockerfile: 'docker',
     ini: 'config', properties: 'config', editorconfig: 'config', ssh_config: 'config', nginx: 'config',
     prisma: 'prisma', sql: 'database', mysql: 'database', postgres: 'database', plsql: 'database',
@@ -651,7 +682,7 @@ const theme = {
     csv: 'table', tsv: 'table', diff: 'diff', jupyter: 'notebook', 'code-text-binary': 'binary',
     c: 'c', cpp: 'cpp', 'cuda-cpp': 'cpp', arduino: 'cpp', csharp: 'csharp', java: 'java', kotlin: 'kotlin', scala: 'scala', groovy: 'groovy',
     go: 'go', 'go.mod': 'package', 'go.sum': 'lock', gotmpl: 'go', rust: 'rust', swift: 'swift', 'objective-c': 'objc', 'objective-cpp': 'objc',
-    php: 'php', blade: 'php', ruby: 'ruby', erb: 'ruby', lua: 'lua', luau: 'lua', dart: 'dart', elixir: 'elixir', erlang: 'erlang',
+    php: 'php', blade: 'blade', ruby: 'ruby', erb: 'ruby', lua: 'lua', luau: 'lua', dart: 'dart', elixir: 'elixir', erlang: 'erlang',
     haskell: 'haskell', ocaml: 'ocaml', reason: 'ocaml', fsharp: 'fsharp', elm: 'elm', zig: 'zig', nim: 'nim', crystal: 'crystal',
     r: 'r', julia: 'julia', perl: 'perl', perl6: 'perl', raku: 'perl',
     clojure: 'lisp', scheme: 'lisp', racket: 'lisp', lisp: 'lisp', commonlisp: 'lisp', fennel: 'lisp',

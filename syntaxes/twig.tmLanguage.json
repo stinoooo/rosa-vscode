@@ -1,0 +1,215 @@
+{
+  "name": "Twig",
+  "scopeName": "text.html.twig",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.twig - (comment.block.twig | comment.line.number-sign.twig | meta.template.expression.twig | meta.raw.twig | meta.embedded.block.twig)": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#raw"
+        },
+        {
+          "include": "#output"
+        },
+        {
+          "include": "#tag"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.twig",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.twig"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.twig",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.twig"
+            }
+          ]
+        },
+        {
+          "match": "\\b\\d+(?:\\.\\d+)?\\b",
+          "name": "constant.numeric.twig"
+        },
+        {
+          "match": "\\b(?:true|false|True|False|none|None|null)\\b",
+          "name": "constant.language.twig"
+        },
+        {
+          "match": "\\b(is)\\s+(?:(not)\\s+)?([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.twig"
+            },
+            "2": {
+              "name": "keyword.operator.word.twig"
+            },
+            "3": {
+              "name": "support.function.test.twig"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:and|or|not|in|is|matches|starts|ends|with|b-and|b-or|b-xor)\\b",
+          "name": "keyword.operator.word.twig"
+        },
+        {
+          "match": "\\b(?:loop|_self|_context|_charset)\\b",
+          "name": "variable.language.twig"
+        },
+        {
+          "match": "(\\|)\\s*([A-Za-z_][\\w]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.filter.twig"
+            },
+            "2": {
+              "name": "support.function.filter.twig"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][\\w-]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.twig"
+            },
+            "2": {
+              "name": "variable.other.property.twig"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z_][\\w]*)(?=\\s*\\()",
+          "name": "entity.name.function.twig"
+        },
+        {
+          "match": "([(,])\\s*([A-Za-z_]\\w*)\\s*(=)(?!=)",
+          "captures": {
+            "1": {
+              "name": "punctuation.twig"
+            },
+            "2": {
+              "name": "variable.parameter.twig"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.twig"
+            }
+          }
+        },
+        {
+          "match": "[A-Za-z_][\\w]*",
+          "name": "variable.other.readwrite.twig"
+        },
+        {
+          "match": "==|!=|<=|>=|\\?\\?|\\?:|\\.\\.|\\*\\*|//|[<>+\\-*/%~?:=]",
+          "name": "keyword.operator.twig"
+        },
+        {
+          "match": "[,()\\[\\]{}]",
+          "name": "punctuation.twig"
+        }
+      ]
+    },
+    "output": {
+      "begin": "\\{\\{[-~+]?",
+      "end": "[-~+]?\\}\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.twig"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.twig"
+        }
+      },
+      "name": "meta.template.expression.twig",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "tag": {
+      "begin": "(\\{%[-~+]?)\\s*([A-Za-z_]\\w*)?",
+      "end": "[-~+]?%\\}",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.twig"
+        },
+        "2": {
+          "name": "keyword.control.twig"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.twig"
+        }
+      },
+      "name": "meta.template.expression.twig",
+      "patterns": [
+        {
+          "match": "\\b(?:in|as|with|without|context|only|ignore|missing|recursive|scoped|required|from|import|else|elif|if)\\b",
+          "name": "keyword.control.twig"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "raw": {
+      "begin": "(\\{%[-~+]?)\\s*(verbatim)\\s*([-~+]?%\\})",
+      "end": "(\\{%[-~+]?)\\s*(endverbatim)\\s*([-~+]?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.twig"
+        },
+        "2": {
+          "name": "keyword.control.twig"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.twig"
+        }
+      },
+      "contentName": "meta.raw.twig",
+      "patterns": [
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    "comment": {
+      "begin": "\\{#",
+      "end": "#\\}",
+      "name": "comment.block.twig",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.twig"
+        }
+      }
+    }
+  }
+}

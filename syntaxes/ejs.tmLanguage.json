@@ -1,0 +1,174 @@
+{
+  "name": "EJS",
+  "scopeName": "text.html.ejs",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.ejs - (comment.block.ejs | meta.template.expression.ejs)": {
+      "patterns": [
+        {
+          "match": "<%%|%%>",
+          "name": "constant.character.escape.ejs"
+        },
+        {
+          "begin": "<%#",
+          "end": "[-_]?%>",
+          "name": "comment.block.ejs",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.ejs"
+            }
+          }
+        },
+        {
+          "begin": "<%[_=-]?",
+          "end": "[-_]?%>",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.ejs"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.ejs"
+            }
+          },
+          "name": "meta.template.expression.ejs",
+          "contentName": "source.js",
+          "patterns": [
+            {
+              "include": "#javascript"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "repository": {
+    "javascript": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"|$",
+          "name": "string.quoted.double.js",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.js"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'|$",
+          "name": "string.quoted.single.js",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.js"
+            }
+          ]
+        },
+        {
+          "begin": "`",
+          "end": "`",
+          "name": "string.template.js",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.js"
+            },
+            {
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "captures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.js"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#javascript"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.js"
+        },
+        {
+          "match": "//.*?(?=[-_]?%>|$)",
+          "name": "comment.line.double-slash.js"
+        },
+        {
+          "match": "\\b(?:0[xX][0-9a-fA-F_]+|\\d[\\d_]*(?:\\.\\d+)?(?:[eE][+-]?\\d+)?n?)\\b",
+          "name": "constant.numeric.js"
+        },
+        {
+          "match": "\\b(?:true|false|null|undefined|NaN|Infinity)\\b",
+          "name": "constant.language.js"
+        },
+        {
+          "match": "\\b(?:this|super|locals)\\b",
+          "name": "variable.language.js"
+        },
+        {
+          "match": "\\b(?:if|else|for|of|in|while|do|switch|case|default|break|continue|return|try|catch|finally|throw|await|yield|include)\\b",
+          "name": "keyword.control.js"
+        },
+        {
+          "match": "\\b(?:var|let|const|function|async|class|new|delete|typeof|instanceof|void)\\b",
+          "name": "storage.type.js"
+        },
+        {
+          "match": "=>",
+          "name": "storage.type.function.arrow.js"
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_$][\\w$]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.js"
+            },
+            "2": {
+              "name": "entity.name.function.js"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_$][\\w$]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.js"
+            },
+            "2": {
+              "name": "variable.other.property.js"
+            }
+          }
+        },
+        {
+          "match": "[A-Za-z_$][\\w$]*(?=\\s*\\()",
+          "name": "entity.name.function.js"
+        },
+        {
+          "match": "[A-Za-z_$][\\w$]*",
+          "name": "variable.other.readwrite.js"
+        },
+        {
+          "match": "===|!==|==|!=|<=|>=|&&|\\|\\||\\?\\?|\\+\\+|--|[-+*/%=<>!?:&|^~]",
+          "name": "keyword.operator.js"
+        },
+        {
+          "match": "[{}()\\[\\],;]",
+          "name": "punctuation.js"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "name": "Svelte",
+  "scopeName": "source.svelte",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#doctype"
+    },
+    {
+      "begin": "(<)(script)\\b(?=[^>]*\\blang\\s*=\\s*[\"']?(?:ts|typescript)\\b)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.svelte"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.svelte"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      },
+      "name": "meta.script.svelte",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.svelte"
+            }
+          },
+          "end": "(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.svelte source.ts",
+          "patterns": [
+            {
+              "include": "source.ts"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(script)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.svelte"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.svelte"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      },
+      "name": "meta.script.svelte",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.svelte"
+            }
+          },
+          "end": "(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.svelte source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b(?=[^>]*\\blang\\s*=\\s*[\"']?(?:scss)\\b)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.svelte"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.svelte"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      },
+      "name": "meta.style.svelte",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.svelte"
+            }
+          },
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.svelte source.css.scss",
+          "patterns": [
+            {
+              "include": "source.css.scss"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b(?=[^>]*\\blang\\s*=\\s*[\"']?(?:less)\\b)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.svelte"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.svelte"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      },
+      "name": "meta.style.svelte",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.svelte"
+            }
+          },
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.svelte source.css.less",
+          "patterns": [
+            {
+              "include": "source.css.less"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.svelte"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.svelte"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      },
+      "name": "meta.style.svelte",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.svelte"
+            }
+          },
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.svelte source.css",
+          "patterns": [
+            {
+              "include": "source.css"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "include": "#expression"
+    },
+    {
+      "include": "#tag-close"
+    },
+    {
+      "include": "#tag-open"
+    },
+    {
+      "include": "#entities"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "begin": "<!--",
+      "end": "-->",
+      "name": "comment.block.html.svelte",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.svelte"
+        }
+      }
+    },
+    "doctype": {
+      "match": "(<!)((?i:doctype))\\b([^>]*)(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "entity.name.tag.doctype.svelte"
+        },
+        "3": {
+          "name": "entity.other.attribute-name.doctype.svelte"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      }
+    },
+    "entities": {
+      "match": "(&)(?:[a-zA-Z][a-zA-Z0-9]*|#\\d+|#[xX][0-9a-fA-F]+)(;)",
+      "name": "constant.character.entity.svelte"
+    },
+    "fragment": {
+      "match": "(</?)(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      }
+    },
+    "tag-close": {
+      "match": "(</)(?:([A-Z][\\w$]*(?:\\.[\\w$]+)*|[a-z_$][\\w$]*(?:\\.[\\w$]+)+)|([a-zA-Z][\\w-]*(?::[\\w-]+)?))\\s*(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "support.class.component.svelte"
+        },
+        "3": {
+          "name": "entity.name.tag.html.svelte"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      }
+    },
+    "tag-open": {
+      "begin": "(<)(?:([A-Z][\\w$]*(?:\\.[\\w$]+)*|[a-z_$][\\w$]*(?:\\.[\\w$]+)+)|([a-zA-Z][\\w-]*(?::[\\w-]+)?))(?=[\\s/>]|$)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.svelte"
+        },
+        "2": {
+          "name": "support.class.component.svelte"
+        },
+        "3": {
+          "name": "entity.name.tag.html.svelte"
+        }
+      },
+      "end": "(/?>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.svelte"
+        }
+      },
+      "name": "meta.tag.svelte",
+      "patterns": [
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "include": "#expression"
+        },
+        {
+          "match": "(?<![\\w:-])(on|bind|class|style|use|transition|in|out|animate|let)(:)([\\w$.-]+?)((?:\\|[\\w-]+)*)(?=[\\s=/>]|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.svelte"
+            },
+            "2": {
+              "name": "punctuation.separator.namespace.svelte"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.svelte"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "match": "(\\|)([\\w-]+)",
+                  "captures": {
+                    "1": {
+                      "name": "punctuation.separator.modifier.svelte"
+                    },
+                    "2": {
+                      "name": "support.constant.modifier.svelte"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "include": "#attribute-name"
+        },
+        {
+          "include": "#attribute-value"
+        }
+      ]
+    },
+    "attribute-name": {
+      "match": "[^\\s\"'<>/={}\\x{0000}-\\x{001F}]+",
+      "name": "entity.other.attribute-name.svelte"
+    },
+    "attribute-value": {
+      "patterns": [
+        {
+          "match": "(=)\\s*([^\\s\"'=<>\\x{0060}{}]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.key-value.svelte"
+            },
+            "2": {
+              "name": "string.unquoted.svelte"
+            }
+          }
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.svelte"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        }
+      ]
+    },
+    "string-double": {
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.svelte"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.svelte"
+        }
+      },
+      "name": "string.quoted.double.svelte",
+      "patterns": [
+        {
+          "include": "#expression"
+        },
+        {
+          "include": "#entities"
+        }
+      ]
+    },
+    "string-single": {
+      "begin": "'",
+      "end": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.svelte"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.svelte"
+        }
+      },
+      "name": "string.quoted.single.svelte",
+      "patterns": [
+        {
+          "include": "#expression"
+        },
+        {
+          "include": "#entities"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#block"
+        },
+        {
+          "include": "#special"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.svelte"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.svelte"
+            }
+          },
+          "name": "meta.embedded.expression.svelte",
+          "contentName": "source.ts",
+          "patterns": [
+            {
+              "include": "source.ts#expression"
+            }
+          ]
+        }
+      ]
+    },
+    "block": {
+      "begin": "(\\{)\\s*([#:/])(else\\s+if|if|else|each|await|then|catch|key|snippet)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.svelte"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.svelte"
+        },
+        "3": {
+          "name": "keyword.control.svelte"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.svelte"
+        }
+      },
+      "name": "meta.embedded.expression.svelte",
+      "contentName": "source.ts",
+      "patterns": [
+        {
+          "match": "\\b(as|then|catch)\\b",
+          "name": "keyword.control.svelte"
+        },
+        {
+          "match": "(?<=,)\\s*([A-Za-z_$][\\w$]*)(?=\\s*\\([^()]*\\)\\s*\\})",
+          "captures": {
+            "1": {
+              "name": "variable.other.readwrite.svelte"
+            }
+          }
+        },
+        {
+          "include": "source.ts#expression"
+        }
+      ]
+    },
+    "special": {
+      "begin": "(\\{)\\s*(@)(html|render|const|debug|attach)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.svelte"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.svelte"
+        },
+        "3": {
+          "name": "keyword.control.svelte"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.svelte"
+        }
+      },
+      "name": "meta.embedded.expression.svelte",
+      "contentName": "source.ts",
+      "patterns": [
+        {
+          "include": "source.ts#expression"
+        }
+      ]
+    }
+  }
+}

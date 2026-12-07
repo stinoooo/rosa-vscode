@@ -1,0 +1,215 @@
+{
+  "name": "Nunjucks",
+  "scopeName": "text.html.nunjucks",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.nunjucks - (comment.block.nunjucks | comment.line.number-sign.nunjucks | meta.template.expression.nunjucks | meta.raw.nunjucks | meta.embedded.block.nunjucks)": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#raw"
+        },
+        {
+          "include": "#output"
+        },
+        {
+          "include": "#tag"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.nunjucks",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.nunjucks"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.nunjucks",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.nunjucks"
+            }
+          ]
+        },
+        {
+          "match": "\\b\\d+(?:\\.\\d+)?\\b",
+          "name": "constant.numeric.nunjucks"
+        },
+        {
+          "match": "\\b(?:true|false|True|False|none|None|null)\\b",
+          "name": "constant.language.nunjucks"
+        },
+        {
+          "match": "\\b(is)\\s+(?:(not)\\s+)?([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.nunjucks"
+            },
+            "2": {
+              "name": "keyword.operator.word.nunjucks"
+            },
+            "3": {
+              "name": "support.function.test.nunjucks"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:and|or|not|in|is)\\b",
+          "name": "keyword.operator.word.nunjucks"
+        },
+        {
+          "match": "\\b(?:loop|super|self|caller|varargs|kwargs)\\b",
+          "name": "variable.language.nunjucks"
+        },
+        {
+          "match": "(\\|)\\s*([A-Za-z_][\\w]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.filter.nunjucks"
+            },
+            "2": {
+              "name": "support.function.filter.nunjucks"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][\\w-]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.nunjucks"
+            },
+            "2": {
+              "name": "variable.other.property.nunjucks"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z_][\\w]*)(?=\\s*\\()",
+          "name": "entity.name.function.nunjucks"
+        },
+        {
+          "match": "([(,])\\s*([A-Za-z_]\\w*)\\s*(=)(?!=)",
+          "captures": {
+            "1": {
+              "name": "punctuation.nunjucks"
+            },
+            "2": {
+              "name": "variable.parameter.nunjucks"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.nunjucks"
+            }
+          }
+        },
+        {
+          "match": "[A-Za-z_][\\w]*",
+          "name": "variable.other.readwrite.nunjucks"
+        },
+        {
+          "match": "==|!=|<=|>=|\\?\\?|\\?:|\\.\\.|\\*\\*|//|[<>+\\-*/%~?:=]",
+          "name": "keyword.operator.nunjucks"
+        },
+        {
+          "match": "[,()\\[\\]{}]",
+          "name": "punctuation.nunjucks"
+        }
+      ]
+    },
+    "output": {
+      "begin": "\\{\\{[-~+]?",
+      "end": "[-~+]?\\}\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.nunjucks"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.nunjucks"
+        }
+      },
+      "name": "meta.template.expression.nunjucks",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "tag": {
+      "begin": "(\\{%[-~+]?)\\s*([A-Za-z_]\\w*)?",
+      "end": "[-~+]?%\\}",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.nunjucks"
+        },
+        "2": {
+          "name": "keyword.control.nunjucks"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.nunjucks"
+        }
+      },
+      "name": "meta.template.expression.nunjucks",
+      "patterns": [
+        {
+          "match": "\\b(?:in|as|with|without|context|only|ignore|missing|recursive|scoped|required|from|import|else|elif|if)\\b",
+          "name": "keyword.control.nunjucks"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "raw": {
+      "begin": "(\\{%[-~+]?)\\s*(raw)\\s*([-~+]?%\\})",
+      "end": "(\\{%[-~+]?)\\s*(endraw)\\s*([-~+]?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.nunjucks"
+        },
+        "2": {
+          "name": "keyword.control.nunjucks"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.nunjucks"
+        }
+      },
+      "contentName": "meta.raw.nunjucks",
+      "patterns": [
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    "comment": {
+      "begin": "\\{#",
+      "end": "#\\}",
+      "name": "comment.block.nunjucks",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.nunjucks"
+        }
+      }
+    }
+  }
+}

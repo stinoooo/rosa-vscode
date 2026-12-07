@@ -13,12 +13,14 @@ server.
 - **Rosa Product Icons**: the activity bar drawn for the Reserve. A nest of
   eggs for your files, a fern branch for source control, an amber drop for
   tests and a sauropod for your account.
-- **Rosa File Icons**: 120 file and folder icons that read on both themes,
-  for more than 750 extensions and 600 file names. They cover code in 50
-  languages, Godot projects, audio, video, 3D models, design files,
-  archives, documents, keys and the config files of most tools.
+- **Rosa File Icons**: 129 file and folder icons that read on both themes,
+  for more than 750 extensions and 650 file names. They cover code in 50
+  languages, web frameworks and template languages, Godot projects, audio,
+  video, 3D models, design files, archives, documents, keys and the config
+  files of most tools.
 - **Colors for more languages**: Godot (GDScript, shaders, scenes and
-  resources) and 25 languages VS Code shows as plain text on its own. See
+  resources), Astro, Svelte, Vue, MDX, template languages such as Liquid and
+  Blade, and 25 more languages VS Code shows as plain text on its own. See
   [More languages](#more-languages).
 - **Your sprout**: a pixel dinosaur in the Explorer that hatches and grows as
   you work. Pick a sauropod, stegosaur, ceratopsian or raptor, and give it a
@@ -53,8 +55,20 @@ languages, VS Code has no colors of its own, so Rosa brings them along:
 - **Shaders**: GLSL and WGSL.
 - **Config and data**: TOML, Nix, Terraform, HCL, CMake, Protocol Buffers,
   GraphQL, Prisma and justfiles.
+- **Web frameworks**: Astro (`.astro`), Svelte (`.svelte`), Vue (`.vue`) and
+  MDX (`.mdx`). The TypeScript, JavaScript, CSS, SCSS, Less, JSON, YAML and
+  Markdown inside them read the same as in their own files, with
+  `<script lang="ts">`, `<style lang="scss">` and Astro frontmatter
+  recognized. Components, directives such as `client:load`, `on:click|once`,
+  `v-if` and `@click.prevent`, Svelte blocks such as `{#each}` and `{@html}`,
+  and every `{expression}` get their own colors.
+- **Templates**: Liquid (with Shopify's `{% schema %}` and `{% javascript %}`),
+  Nunjucks, Jinja (`.j2` and `.html.j2`), Twig, EJS and Laravel Blade. Their
+  tags work anywhere in the page, inside attributes, `<script>` and `<style>`
+  too, and the HTML around them keeps its colors.
 
-Code blocks in Markdown get the same colors, such as a ` ```gdscript ` fence.
+Code blocks in Markdown get the same colors, such as a ` ```gdscript ` or
+` ```svelte ` fence.
 The language ids match each language's own extension, so a language server
 such as the Godot one still finds your files. When you also install that
 extension, VS Code uses one of the two grammars, and Rosa colors either one.

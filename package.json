@@ -1,8 +1,8 @@
 {
   "name": "rosa-theme",
   "displayName": "Rosa Wildlife Reserve",
-  "description": "Warm Rosa Wildlife Reserve colors, file icons for hundreds of file types, colors for Godot and 25 more languages, and a pixel dinosaur that grows as you save.",
-  "version": "1.6.0",
+  "description": "Warm Rosa Wildlife Reserve colors, file icons for hundreds of file types, colors for Godot, Astro, Svelte, Vue, MDX, Liquid, Blade and 29 more languages, and a pixel dinosaur that grows as you save.",
+  "version": "1.7.0",
   "publisher": "rosa-realism",
   "license": "MIT",
   "icon": "icon.png",
@@ -48,10 +48,18 @@
     "gdshader",
     "icon theme",
     "syntax highlighting",
-    "kotlin",
-    "zig",
     "toml",
-    "glsl"
+    "glsl",
+    "astro",
+    "svelte",
+    "vue",
+    "mdx",
+    "liquid",
+    "nunjucks",
+    "jinja",
+    "twig",
+    "ejs",
+    "blade"
   ],
   "main": "./extension.js",
   "activationEvents": [
@@ -595,6 +603,137 @@
           ".justfile"
         ],
         "configuration": "./languages/just.json"
+      },
+      {
+        "id": "astro",
+        "aliases": [
+          "Astro",
+          "astro"
+        ],
+        "extensions": [
+          ".astro"
+        ],
+        "configuration": "./languages/astro.json"
+      },
+      {
+        "id": "svelte",
+        "aliases": [
+          "Svelte",
+          "svelte"
+        ],
+        "extensions": [
+          ".svelte"
+        ],
+        "configuration": "./languages/svelte.json"
+      },
+      {
+        "id": "vue",
+        "aliases": [
+          "Vue",
+          "vue"
+        ],
+        "extensions": [
+          ".vue"
+        ],
+        "configuration": "./languages/vue.json"
+      },
+      {
+        "id": "mdx",
+        "aliases": [
+          "MDX",
+          "mdx"
+        ],
+        "extensions": [
+          ".mdx"
+        ],
+        "configuration": "./languages/mdx.json"
+      },
+      {
+        "id": "liquid",
+        "aliases": [
+          "Liquid",
+          "liquid"
+        ],
+        "extensions": [
+          ".liquid"
+        ],
+        "configuration": "./languages/liquid.json"
+      },
+      {
+        "id": "nunjucks",
+        "aliases": [
+          "Nunjucks",
+          "nunjucks"
+        ],
+        "extensions": [
+          ".njk",
+          ".nunjucks",
+          ".njs"
+        ],
+        "configuration": "./languages/nunjucks.json"
+      },
+      {
+        "id": "jinja-html",
+        "aliases": [
+          "Jinja HTML",
+          "jinja-html"
+        ],
+        "extensions": [
+          ".html.j2",
+          ".htm.j2",
+          ".html.jinja",
+          ".html.jinja2",
+          ".jinja.html",
+          ".j2.html"
+        ],
+        "configuration": "./languages/jinja-html.json"
+      },
+      {
+        "id": "jinja",
+        "aliases": [
+          "Jinja",
+          "jinja"
+        ],
+        "extensions": [
+          ".jinja",
+          ".jinja2",
+          ".j2"
+        ],
+        "configuration": "./languages/jinja.json"
+      },
+      {
+        "id": "twig",
+        "aliases": [
+          "Twig",
+          "twig"
+        ],
+        "extensions": [
+          ".twig",
+          ".html.twig"
+        ],
+        "configuration": "./languages/twig.json"
+      },
+      {
+        "id": "ejs",
+        "aliases": [
+          "EJS",
+          "ejs"
+        ],
+        "extensions": [
+          ".ejs"
+        ],
+        "configuration": "./languages/ejs.json"
+      },
+      {
+        "id": "blade",
+        "aliases": [
+          "Blade",
+          "blade"
+        ],
+        "extensions": [
+          ".blade.php"
+        ],
+        "configuration": "./languages/blade.json"
       }
     ],
     "grammars": [
@@ -739,6 +878,151 @@
         "path": "./syntaxes/just.tmLanguage.json"
       },
       {
+        "language": "astro",
+        "scopeName": "source.astro",
+        "path": "./syntaxes/astro.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.ts": "typescript",
+          "source.tsx": "typescriptreact",
+          "source.js": "javascript",
+          "source.css": "css",
+          "source.css.scss": "scss",
+          "source.css.less": "less",
+          "source.json": "json"
+        },
+        "tokenTypes": {
+          "meta.embedded.expression": "other"
+        }
+      },
+      {
+        "language": "svelte",
+        "scopeName": "source.svelte",
+        "path": "./syntaxes/svelte.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.ts": "typescript",
+          "source.js": "javascript",
+          "source.css": "css",
+          "source.css.scss": "scss",
+          "source.css.less": "less"
+        },
+        "tokenTypes": {
+          "meta.embedded.expression": "other"
+        }
+      },
+      {
+        "language": "vue",
+        "scopeName": "source.vue",
+        "path": "./syntaxes/vue.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.ts": "typescript",
+          "source.tsx": "typescriptreact",
+          "source.js": "javascript",
+          "source.css": "css",
+          "source.css.scss": "scss",
+          "source.css.less": "less",
+          "source.json": "json",
+          "source.yaml": "yaml",
+          "text.pug": "jade"
+        },
+        "tokenTypes": {
+          "meta.embedded.expression": "other"
+        }
+      },
+      {
+        "language": "mdx",
+        "scopeName": "source.mdx",
+        "path": "./syntaxes/mdx.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.tsx": "typescriptreact",
+          "source.yaml": "yaml"
+        },
+        "tokenTypes": {
+          "meta.embedded.expression": "other"
+        }
+      },
+      {
+        "language": "liquid",
+        "scopeName": "text.html.liquid",
+        "path": "./syntaxes/liquid.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.css": "css",
+          "source.js": "javascript",
+          "source.json": "json"
+        },
+        "tokenTypes": {
+          "meta.template.expression.liquid": "other"
+        }
+      },
+      {
+        "language": "nunjucks",
+        "scopeName": "text.html.nunjucks",
+        "path": "./syntaxes/nunjucks.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.css": "css",
+          "source.js": "javascript"
+        },
+        "tokenTypes": {
+          "meta.template.expression.nunjucks": "other"
+        }
+      },
+      {
+        "language": "jinja-html",
+        "scopeName": "text.html.jinja",
+        "path": "./syntaxes/jinja-html.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.css": "css",
+          "source.js": "javascript"
+        },
+        "tokenTypes": {
+          "meta.template.expression.jinja-html": "other"
+        }
+      },
+      {
+        "language": "jinja",
+        "scopeName": "source.jinja",
+        "path": "./syntaxes/jinja.tmLanguage.json",
+        "tokenTypes": {
+          "meta.template.expression.jinja": "other"
+        }
+      },
+      {
+        "language": "twig",
+        "scopeName": "text.html.twig",
+        "path": "./syntaxes/twig.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.css": "css",
+          "source.js": "javascript"
+        },
+        "tokenTypes": {
+          "meta.template.expression.twig": "other"
+        }
+      },
+      {
+        "language": "ejs",
+        "scopeName": "text.html.ejs",
+        "path": "./syntaxes/ejs.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.js": "javascript",
+          "source.css": "css"
+        },
+        "tokenTypes": {
+          "meta.template.expression.ejs": "other"
+        }
+      },
+      {
+        "language": "blade",
+        "scopeName": "text.html.php.blade",
+        "path": "./syntaxes/blade.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.php": "php",
+          "source.js": "javascript",
+          "source.css": "css"
+        },
+        "tokenTypes": {
+          "meta.template.expression.blade": "other"
+        }
+      },
+      {
         "scopeName": "markdown.rosa.codeblock",
         "path": "./syntaxes/markdown-codeblocks.tmLanguage.json",
         "injectTo": [
@@ -772,7 +1056,18 @@
           "meta.embedded.block.cmake": "cmake",
           "meta.embedded.block.toml": "toml",
           "meta.embedded.block.prisma": "prisma",
-          "meta.embedded.block.just": "just"
+          "meta.embedded.block.just": "just",
+          "meta.embedded.block.astro": "astro",
+          "meta.embedded.block.svelte": "svelte",
+          "meta.embedded.block.vue": "vue",
+          "meta.embedded.block.mdx": "mdx",
+          "meta.embedded.block.liquid": "liquid",
+          "meta.embedded.block.nunjucks": "nunjucks",
+          "meta.embedded.block.jinja-html": "jinja-html",
+          "meta.embedded.block.jinja": "jinja",
+          "meta.embedded.block.twig": "twig",
+          "meta.embedded.block.ejs": "ejs",
+          "meta.embedded.block.blade": "blade"
         }
       }
     ]

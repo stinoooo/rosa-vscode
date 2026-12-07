@@ -1,0 +1,533 @@
+{
+  "name": "Astro",
+  "scopeName": "source.astro",
+  "patterns": [
+    {
+      "include": "#frontmatter"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#doctype"
+    },
+    {
+      "begin": "(<)(script)\\b(?=[^>]*\\btype\\s*=\\s*[\"']?application/(?:ld\\+)?json)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.astro"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.astro"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      },
+      "name": "meta.script.astro",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.astro"
+            }
+          },
+          "end": "(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.astro source.json",
+          "patterns": [
+            {
+              "include": "source.json"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(script)\\b(?=[^>]*\\bis:inline)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.astro"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.astro"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      },
+      "name": "meta.script.astro",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.astro"
+            }
+          },
+          "end": "(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.astro source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(script)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.astro"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.script.html.astro"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      },
+      "name": "meta.script.astro",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.astro"
+            }
+          },
+          "end": "(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.astro source.ts",
+          "patterns": [
+            {
+              "include": "source.ts"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b(?=[^>]*\\blang\\s*=\\s*[\"']?(?:scss)\\b)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.astro"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.astro"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      },
+      "name": "meta.style.astro",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.astro"
+            }
+          },
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.astro source.css.scss",
+          "patterns": [
+            {
+              "include": "source.css.scss"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b(?=[^>]*\\blang\\s*=\\s*[\"']?(?:less)\\b)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.astro"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.astro"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      },
+      "name": "meta.style.astro",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.astro"
+            }
+          },
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.astro source.css.less",
+          "patterns": [
+            {
+              "include": "source.css.less"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "begin": "(<)(style)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.astro"
+        }
+      },
+      "end": "(</)(style)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.style.html.astro"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      },
+      "name": "meta.style.astro",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.astro"
+            }
+          },
+          "end": "(?=</style\\s*>)",
+          "contentName": "meta.embedded.block.astro source.css",
+          "patterns": [
+            {
+              "include": "source.css"
+            }
+          ]
+        },
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    {
+      "include": "#expression"
+    },
+    {
+      "include": "#fragment"
+    },
+    {
+      "include": "#tag-close"
+    },
+    {
+      "include": "#tag-open"
+    },
+    {
+      "include": "#entities"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "begin": "<!--",
+      "end": "-->",
+      "name": "comment.block.html.astro",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.astro"
+        }
+      }
+    },
+    "doctype": {
+      "match": "(<!)((?i:doctype))\\b([^>]*)(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "entity.name.tag.doctype.astro"
+        },
+        "3": {
+          "name": "entity.other.attribute-name.doctype.astro"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      }
+    },
+    "entities": {
+      "match": "(&)(?:[a-zA-Z][a-zA-Z0-9]*|#\\d+|#[xX][0-9a-fA-F]+)(;)",
+      "name": "constant.character.entity.astro"
+    },
+    "fragment": {
+      "match": "(</?)(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      }
+    },
+    "tag-close": {
+      "match": "(</)(?:([A-Z][\\w$]*(?:\\.[\\w$]+)*|[a-z_$][\\w$]*(?:\\.[\\w$]+)+)|([a-zA-Z][\\w-]*(?::[\\w-]+)?))\\s*(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "support.class.component.astro"
+        },
+        "3": {
+          "name": "entity.name.tag.html.astro"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      }
+    },
+    "tag-open": {
+      "begin": "(<)(?:([A-Z][\\w$]*(?:\\.[\\w$]+)*|[a-z_$][\\w$]*(?:\\.[\\w$]+)+)|([a-zA-Z][\\w-]*(?::[\\w-]+)?))(?=[\\s/>]|$)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.astro"
+        },
+        "2": {
+          "name": "support.class.component.astro"
+        },
+        "3": {
+          "name": "entity.name.tag.html.astro"
+        }
+      },
+      "end": "(/?>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.end.astro"
+        }
+      },
+      "name": "meta.tag.astro",
+      "patterns": [
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "include": "#expression"
+        },
+        {
+          "match": "(?<![\\w:-])(client|server|set|is|define|transition|class)(:)([\\w$.-]+?)((?:\\.[\\w-]+)*)(?=[\\s=/>]|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.astro"
+            },
+            "2": {
+              "name": "punctuation.separator.namespace.astro"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.astro"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "match": "(\\.)([\\w-]+)",
+                  "captures": {
+                    "1": {
+                      "name": "punctuation.separator.modifier.astro"
+                    },
+                    "2": {
+                      "name": "support.constant.modifier.astro"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "include": "#attribute-name"
+        },
+        {
+          "include": "#attribute-value"
+        }
+      ]
+    },
+    "attribute-name": {
+      "match": "[^\\s\"'<>/={}\\x{0000}-\\x{001F}]+",
+      "name": "entity.other.attribute-name.astro"
+    },
+    "attribute-value": {
+      "patterns": [
+        {
+          "match": "(=)\\s*([^\\s\"'=<>\\x{0060}{}]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.key-value.astro"
+            },
+            "2": {
+              "name": "string.unquoted.astro"
+            }
+          }
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.astro"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        }
+      ]
+    },
+    "string-double": {
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.astro"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.astro"
+        }
+      },
+      "name": "string.quoted.double.astro",
+      "patterns": [
+        {
+          "include": "#entities"
+        }
+      ]
+    },
+    "string-single": {
+      "begin": "'",
+      "end": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.astro"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.astro"
+        }
+      },
+      "name": "string.quoted.single.astro",
+      "patterns": [
+        {
+          "include": "#entities"
+        }
+      ]
+    },
+    "expression": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.astro"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.astro"
+        }
+      },
+      "name": "meta.embedded.expression.astro",
+      "contentName": "source.tsx",
+      "patterns": [
+        {
+          "include": "source.tsx#expression"
+        }
+      ]
+    },
+    "frontmatter": {
+      "begin": "\\A(---)\\s*$",
+      "end": "^(---)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.frontmatter.astro"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.frontmatter.astro"
+        }
+      },
+      "contentName": "meta.embedded.block.frontmatter.astro source.ts",
+      "patterns": [
+        {
+          "include": "source.ts"
+        }
+      ]
+    }
+  }
+}

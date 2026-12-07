@@ -12,6 +12,7 @@ const require = createRequire(import.meta.url);
 const oniguruma = require('vscode-oniguruma');
 const textmate = require('vscode-textmate');
 const root = new URL('../', import.meta.url);
+const R = String.raw;
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 
 await oniguruma.loadWASM(readFileSync(require.resolve('vscode-oniguruma/release/onig.wasm')).buffer);
@@ -31,7 +32,10 @@ const C = {
 
 const registry = new textmate.Registry({
   onigLib: Promise.resolve(onigLib),
-  loadGrammar: async (scope) => (byScope[scope] ? read(byScope[scope]) : null),
+  // Grammars VS Code ships, such as source.ts, stand in as empty ones. A
+  // rule whose only patterns are missing would otherwise be dropped.
+  loadGrammar: async (scope) =>
+    byScope[scope] ? read(byScope[scope]) : { scopeName: scope, patterns: [{ include: '#expression' }], repository: { expression: { match: R`(?!)` } } },
   theme: { settings: [{ settings: { foreground: dark.colors['editor.foreground'] } }, ...dark.tokenColors] },
 });
 
@@ -154,6 +158,47 @@ test('the generated grammars read in Rosa colors', async () => {
   }
 });
 
+// The code inside these files comes from grammars VS Code ships, which are
+// not loaded here, so these check what Rosa's own grammars color.
+test('framework files read in Rosa colors', async () => {
+  const cases = [
+    ['source.astro', '---\nconst a = 1;\n---\n<Card.Body client:load title={a} class="x">&amp;</Card.Body>\n<!-- note -->', {
+      '---': C.muted, Card: C.sky, client: C.peach, load: C.gold, title: C.gold, '{': C.sky, '"x"': C.accent, '&amp;': C.ember, '<!--': C.comment,
+    }],
+    ['source.svelte', '{#each eggs as egg}<button on:click|once={hatch} bind:value>{egg}</button>{/each}{@html x}', {
+      '{': C.sky, '#': C.muted, each: C.rose, as: C.rose, '<button': C.rose, on: C.peach, click: C.gold, once: C.ember, bind: C.peach, '/': C.muted, '@': C.muted, html: C.rose,
+    }],
+    ['source.vue', '<template>\n  <MyEgg v-if="ok" :size="2" @click.prevent="hatch" #default>{{ n }}</MyEgg>\n</template>', {
+      '<template': C.rose, MyEgg: C.sky, 'v-if': C.peach, ':': C.peach, size: C.gold, '@': C.peach, prevent: C.ember, '#': C.peach, default: C.gold, '{{': C.sky,
+    }],
+    ['source.mdx', '# Nest\n\n<Chart data={eggs} />', { Chart: C.sky, data: C.gold, '{': C.sky }],
+    ['text.html.liquid', '{% for egg in eggs limit: 3 %}{{ egg.title | upcase }}{% endfor %}{% comment %}x{% endcomment %}', {
+      '{%': C.sky, for: C.rose, in: C.rose, limit: C.peach, 3: C.ember, egg: C.ink, title: C.sage, upcase: C.gold, endfor: C.rose, '{% comment': C.comment,
+    }],
+    ['text.html.nunjucks', '{# note #}{% if egg is not defined and n > 2 %}{{ loop.index }}{% endif %}', {
+      '{# note': C.comment, if: C.rose, is: C.muted, defined: C.gold, 2: C.ember, loop: C.rose, index: C.sage,
+    }],
+    ['text.html.twig', '{{ name ~ "!" | upper }}{% verbatim %}{{ raw }}{% endverbatim %}', { name: C.ink, '"!"': C.accent, upper: C.gold, verbatim: C.rose, '{{ raw': C.ink }],
+    ['source.jinja', 'listen {{ port | default(80) }};', { listen: C.ink, '{{': C.sky, port: C.ink, default: C.gold, 80: C.ember }],
+    ['text.html.ejs', '<%# note %><% if (eggs.length) { %><%= egg.name %><% } %>', {
+      '<%#': C.comment, if: C.rose, length: C.sage, name: C.sage,
+    }],
+    ['text.html.php.blade', '{{-- note --}}@foreach($eggs as $egg){{ $egg }}@endforeach me@rosa.dev', {
+      '{{--': C.comment, '@': C.muted, foreach: C.rose, '(': C.sky, endforeach: C.rose, 'me@rosa': C.ink,
+    }],
+  ];
+  for (const [scope, source, expected] of cases) {
+    const color = await colorsOf(scope, source);
+    for (const [text, want] of Object.entries(expected)) assert.equal(color(text), want, `${scope}: ${text}`);
+  }
+});
+
+test('an EJS tag that opens a block ends at its %>', async () => {
+  const color = await colorsOf('text.html.ejs', '<% items.forEach(function (item) { %>\n<p>hi</p>\n<% }) %>');
+  assert.equal(color('<p>hi'), C.ink);
+  assert.equal(color('})'), C.muted);
+});
+
 test('every file name finds the icon it should', () => {
   const theme = read('file-icons.json');
   for (const def of Object.values(theme.iconDefinitions)) assert.ok(existsSync(new URL(def.iconPath, root)), def.iconPath);
@@ -180,6 +225,10 @@ test('every file name finds the icon it should', () => {
     'main.c': 'c', 'main.cpp': 'cpp', 'Program.cs': 'csharp', 'Main.java': 'java', 'app.rb': 'ruby', 'init.lua': 'lua',
     'Cargo.toml': 'package', 'Cargo.lock': 'lock', 'vite.config.ts': 'config', 'Makefile': 'build', 'id_ed25519': 'key',
     'cert.pem': 'key', 'water.glsl': 'shader', 'notebook.ipynb': 'notebook', 'hatch.test.ts': 'test', 'types.d.ts': 'typescript',
+    'index.astro': 'astro', 'App.vue': 'vue', '+page.svelte': 'svelte', 'post.mdx': 'mdx', 'astro.config.mjs': 'astro',
+    'svelte.config.js': 'svelte', 'nuxt.config.ts': 'vue', 'product.liquid': 'liquid', 'base.njk': 'nunjucks', 'page.html.j2': 'jinja',
+    'nginx.conf.j2': 'jinja', 'page.html.twig': 'twig', 'index.ejs': 'ejs', 'welcome.blade.php': 'blade', 'index.php': 'php',
+    'card.hbs': 'handlebars', 'layout.pug': 'pug', 'index.html': 'html',
   };
   for (const [file, id] of Object.entries(expected)) assert.equal(iconFor(file), id, file);
   assert.equal(theme.folderNames['.godot'], 'folder-node');

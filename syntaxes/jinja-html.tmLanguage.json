@@ -1,0 +1,215 @@
+{
+  "name": "Jinja HTML",
+  "scopeName": "text.html.jinja",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.jinja - (comment.block.jinja-html | comment.line.number-sign.jinja-html | meta.template.expression.jinja-html | meta.raw.jinja-html | meta.embedded.block.jinja-html)": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#raw"
+        },
+        {
+          "include": "#output"
+        },
+        {
+          "include": "#tag"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.jinja-html",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jinja-html"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.jinja-html",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jinja-html"
+            }
+          ]
+        },
+        {
+          "match": "\\b\\d+(?:\\.\\d+)?\\b",
+          "name": "constant.numeric.jinja-html"
+        },
+        {
+          "match": "\\b(?:true|false|True|False|none|None|null)\\b",
+          "name": "constant.language.jinja-html"
+        },
+        {
+          "match": "\\b(is)\\s+(?:(not)\\s+)?([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.jinja-html"
+            },
+            "2": {
+              "name": "keyword.operator.word.jinja-html"
+            },
+            "3": {
+              "name": "support.function.test.jinja-html"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:and|or|not|in|is)\\b",
+          "name": "keyword.operator.word.jinja-html"
+        },
+        {
+          "match": "\\b(?:loop|super|self|caller|varargs|kwargs)\\b",
+          "name": "variable.language.jinja-html"
+        },
+        {
+          "match": "(\\|)\\s*([A-Za-z_][\\w]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.filter.jinja-html"
+            },
+            "2": {
+              "name": "support.function.filter.jinja-html"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][\\w-]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.jinja-html"
+            },
+            "2": {
+              "name": "variable.other.property.jinja-html"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z_][\\w]*)(?=\\s*\\()",
+          "name": "entity.name.function.jinja-html"
+        },
+        {
+          "match": "([(,])\\s*([A-Za-z_]\\w*)\\s*(=)(?!=)",
+          "captures": {
+            "1": {
+              "name": "punctuation.jinja-html"
+            },
+            "2": {
+              "name": "variable.parameter.jinja-html"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.jinja-html"
+            }
+          }
+        },
+        {
+          "match": "[A-Za-z_][\\w]*",
+          "name": "variable.other.readwrite.jinja-html"
+        },
+        {
+          "match": "==|!=|<=|>=|\\?\\?|\\?:|\\.\\.|\\*\\*|//|[<>+\\-*/%~?:=]",
+          "name": "keyword.operator.jinja-html"
+        },
+        {
+          "match": "[,()\\[\\]{}]",
+          "name": "punctuation.jinja-html"
+        }
+      ]
+    },
+    "output": {
+      "begin": "\\{\\{[-~+]?",
+      "end": "[-~+]?\\}\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.jinja-html"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.jinja-html"
+        }
+      },
+      "name": "meta.template.expression.jinja-html",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "tag": {
+      "begin": "(\\{%[-~+]?)\\s*([A-Za-z_]\\w*)?",
+      "end": "[-~+]?%\\}",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.jinja-html"
+        },
+        "2": {
+          "name": "keyword.control.jinja-html"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.jinja-html"
+        }
+      },
+      "name": "meta.template.expression.jinja-html",
+      "patterns": [
+        {
+          "match": "\\b(?:in|as|with|without|context|only|ignore|missing|recursive|scoped|required|from|import|else|elif|if)\\b",
+          "name": "keyword.control.jinja-html"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "raw": {
+      "begin": "(\\{%[-~+]?)\\s*(raw)\\s*([-~+]?%\\})",
+      "end": "(\\{%[-~+]?)\\s*(endraw)\\s*([-~+]?%\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.jinja-html"
+        },
+        "2": {
+          "name": "keyword.control.jinja-html"
+        },
+        "3": {
+          "name": "punctuation.section.embedded.end.jinja-html"
+        }
+      },
+      "contentName": "meta.raw.jinja-html",
+      "patterns": [
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    "comment": {
+      "begin": "\\{#",
+      "end": "#\\}",
+      "name": "comment.block.jinja-html",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.jinja-html"
+        }
+      }
+    }
+  }
+}
